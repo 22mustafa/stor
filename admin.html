@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الإدارية</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style> body { font-family: 'Cairo', sans-serif; } </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="flex justify-between items-center border-b border-gray-300 pb-4 mb-6">
+            <h1 class="text-xl md:text-2xl font-bold text-gray-800">🛠️ لوحة تحكم إدارة البضائع</h1>
+            <a href="/" target="_blank" class="text-blue-600 hover:underline text-sm font-bold">👁️ معاينة موقع الزبائن</a>
+        </header>
+
+        <!-- استمارة إضافة بضاعة جديدة للمحل -->
+        <div class="bg-white p-6 rounded-xl shadow-md mb-8 border">
+            <h2 class="text-lg font-bold text-gray-700 mb-4">➕ إضافة بضاعة حصرية جديدة</h2>
+            <form action="/admin" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">اسم البضاعة/المنتج:</label>
+                    <input type="text" name="name" class="w-full border p-2.5 rounded-lg text-sm focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">السعر الكلي (بالدينار العراقي):</label>
+                    <input type="number" name="price" class="w-full border p-2.5 rounded-lg text-sm focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-600 mb-1">تفاصيل البضاعة (ألوان، قياسات المتوفرة):</label>
+                    <textarea name="description" rows="2" class="w-full border p-2.5 rounded-lg text-sm focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-600 mb-1">تحميل صورة البضاعة:</label>
+                    <input type="file" name="image" accept="image/*" class="w-full text-sm text-gray-500 file:ml-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" required>
+                </div>
+                <div class="md:col-span-2 mt-2">
+                    <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-md">حفظ ونشر المنتج بالموقع فوراً ✨</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- البضائع المعروضة حالياً داخل الموقع -->
+        <div class="bg-white p-6 rounded-xl shadow-md border">
+            <h2 class="text-lg font-bold text-gray-700 mb-4">📦 المنتجات المتوفرة بالموقع حالياً</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 border-b">
+                            <th class="p-3 text-sm font-bold text-gray-600">الصورة</th>
+                            <th class="p-3 text-sm font-bold text-gray-600">اسم المنتج</th>
+                            <th class="p-3 text-sm font-bold text-gray-600">السعر</th>
+                            <th class="p-3 text-sm font-bold text-gray-600">خيارات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-3"><img src="{{ product[4] }}" class="w-12 h-12 object-cover rounded-md border"></td>
+                            <td class="p-3 font-medium text-sm text-gray-800">{{ product[1] }}</td>
+                            <td class="p-3 text-sm text-green-600 font-bold">{{ product[2] }} د.ع</td>
+                            <td class="p-3">
+                                <a href="/admin/delete/{{ product[0] }}" onclick="return confirm('هل أنت متأكد من حذف هذه البضاعة بشكل نهائي؟')" class="text-red-500 hover:text-red-700 font-bold text-sm">🗑️ حذف من الموقع</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
